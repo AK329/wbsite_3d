@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Gadget BD - Tech Reviews Without Limitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #141414;
+            --foreground: #f2f2f2;
+            --card: #1f1f1f;
+            --card-foreground: #f2f2f2;
+            --primary: #ff8c42;
+            --primary-foreground: #141414;
+            --secondary: #262626;
+            --secondary-foreground: #f2f2f2;
+            --muted: #262626;
+            --muted-foreground: #999999;
+            --border: #333333;
+            --input: #262626;
+            --ring: #ff8c42;
+            --radius: 0.5rem;
+        }
+
+        body {
+            font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(20, 20, 20, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--foreground);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .btn-primary:hover {
+            background-color: #e67a35;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--foreground);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            border-color: var(--primary);
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 140, 66, 0.5);
+            box-shadow: 0 10px 25px rgba(255, 140, 66, 0.1);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--foreground);
+        }
+
+        .input,
+        .textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--foreground);
+            font-family: inherit;
+        }
+
+        .input:focus,
+        .textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(255, 140, 66, 0.2);
+        }
+
+        .textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-hero {
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--muted-foreground);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-highlight {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--muted-foreground);
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-cols-1 {
+            grid-template-columns: 1fr;
+        }
+
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        /* Product Cards */
+        .product-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            border-color: rgba(255, 140, 66, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: var(--primary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info h3 {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-info p {
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+        }
+
+        .contact-info a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .grid-cols-2,
+            .grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        .mb-12 {
+            margin-bottom: 3rem;
+        }
+
+        .mt-12 {
+            margin-top: 3rem;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .gap-4 {
+            gap: 1rem;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">3D Gadget BD</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')" class="nav-link active">Home</a></li>
+                <li><a href="#" onclick="showPage('gallery')" class="nav-link">Gallery</a></li>
+                <li><a href="#" onclick="showPage('contact')" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page-section active">
+        <!-- Hero Section -->
+        <section class="section-hero">
+            <div class="container">
+                <h1 class="hero-title">
+                    Tech Reviews<br>
+                    <span class="hero-highlight">Without Limitation</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Discover cutting-edge gadgets through immersive 3D models and comprehensive reviews. Experience technology like never before.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary btn-lg">Explore Reviews</a>
+                    <a href="#" onclick="showPage('gallery')" class="btn btn-outline btn-lg">View 3D Gallery</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="section">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <h2 class="section-title">Latest Reviews</h2>
+                    <p class="section-subtitle">Our most recent in-depth gadget reviews and 3D explorations</p>
+                </div>
+
+                <div class="grid grid-cols-3">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&h=300&fit=crop" alt="iPhone 15 Pro Max" class="product-image">
+                        <div class="product-info">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="product-category">Smartphone</span>
+                                <div class="product-rating">
+                                    <span>★</span>
+                                    <span>4.8</span>
+                                </div>
+                            </div>
+                            <h3 class="product-title">iPhone 15 Pro Max</h3>
+                            <p class="product-description">Revolutionary titanium design with advanced camera system</p>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=300&fit=crop" alt="MacBook Pro M3" class="product-image">
+                        <div class="product-info">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="product-category">Laptop</span>
+                                <div class="product-rating">
+                                    <span>★</span>
+                                    <span>4.9</span>
+                                </div>
+                            </div>
+                            <h3 class="product-title">MacBook Pro M3</h3>
+                            <p class="product-description">Unprecedented performance with M3 chip technology</p>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400&h=300&fit=crop" alt="AirPods Pro 2" class="product-image">
+                        <div class="product-info">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="product-category">Audio</span>
+                                <div class="product-rating">
+                                    <span>★</span>
+                                    <span>4.7</span>
+                                </div>
+                            </div>
+                            <h3 class="product-title">AirPods Pro 2</h3>
+                            <p class="product-description">Adaptive transparency and personalized spatial audio</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section">
+            <div class="container text-center">
+                <h2 class="section-title">Experience Technology in 3D</h2>
+                <p class="section-subtitle">
+                    Explore our interactive 3D gallery featuring detailed models of the latest gadgets. Rotate, zoom, and examine every detail before making your decision.
+                </p>
+                <a href="#" onclick="showPage('gallery')" class="btn btn-primary btn-lg">View 3D Gallery</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="gallery" class="page-section">
+        <section class="section-hero">
+            <div class="container">
+                <h1 class="section-title">3D Model Gallery</h1>
+                <p class="section-subtitle">
+                    Explore our collection of interactive 3D models. Click and drag to rotate, scroll to zoom, and discover every detail.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <!-- Category Filter -->
+                <div class="filter-buttons">
+                    <button class="btn btn-primary btn-sm">All</button>
+                    <button class="btn btn-outline btn-sm">Smartphone</button>
+                    <button class="btn btn-outline btn-sm">Laptop</button>
+                    <button class="btn btn-outline btn-sm">Audio</button>
+                    <button class="btn btn-outline btn-sm">Tablet</button>
+                    <button class="btn btn-outline btn-sm">Wearable</button>
+                </div>
+
+                <!-- 3D Models Grid -->
+                <div class="grid grid-cols-3">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&h=400&fit=crop" alt="iPhone 15 Pro 3D model" class="product-image" style="height: 250px;">
+                        <div class="product-info">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="product-category">Smartphone</span>
+                                <button class="btn btn-outline btn-sm">View 3D</button>
+                            </div>
+                            <h3 class="product-title">iPhone 15 Pro</h3>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=400&fit=crop" alt="MacBook Air M2 3D model" class="product-image" style="height: 250px;">
+                        <div class="product-info">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="product-category">Laptop</span>
+                                <button class="btn btn-outline btn-sm">View 3D</button>
+                            </div>
+                            <h3 class="product-title">MacBook Air M2</h3>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400&h=400&fit=crop" alt="AirPods Max 3D model" class="product-image" style="height: 250px;">
+                        <div class="product-info">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="product-category">Audio</span>
+                                <button class="btn btn-outline btn-sm">View 3D</button>
+                            </div>
+                            <h3 class="product-title">AirPods Max</h3>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=400&fit=crop" alt="iPad Pro 12.9 3D model" class="product-image" style="height: 250px;">
+                        <div class="product-info">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="product-category">Tablet</span>
+                                <button class="btn btn-outline btn-sm">View 3D</button>
+                            </div>
+                            <h3 class="product-title">iPad Pro 12.9"</h3>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=400&fit=crop" alt="Apple Watch Ultra 3D model" class="product-image" style="height: 250px;">
+                        <div class="product-info">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="product-category">Wearable</span>
+                                <button class="btn btn-outline btn-sm">View 3D</button>
+                            </div>
+                            <h3 class="product-title">Apple Watch Ultra</h3>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=400&h=400&fit=crop" alt="Sony WH-1000XM5 3D model" class="product-image" style="height: 250px;">
+                        <div class="product-info">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="product-category">Audio</span>
+                                <button class="btn btn-outline btn-sm">View 3D</button>
+                            </div>
+                            <h3 class="product-title">Sony WH-1000XM5</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load More -->
+                <div class="text-center mt-12">
+                    <button class="btn btn-outline btn-lg">Load More Models</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page-section">
+        <section class="section-hero">
+            <div class="container">
+                <h1 class="section-title">Contact</h1>
+                <p class="section-subtitle">
+                    Have questions about our reviews or want to suggest a gadget for us to explore? We'd love to hear from you.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="grid grid-cols-2">
+                    <!-- Contact Form -->
+                    <div class="card">
+                        <div class="card-content">
+                            <h2 class="mb-6" style="font-size: 1.5rem; font-weight: 600;">Send us a message</h2>
+                            <form>
+                                <div class="grid grid-cols-2 gap-4 mb-6">
+                                    <div class="form-group">
+                                        <label class="label">First Name</label>
+                                        <input type="text" class="input" placeholder="John">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="label">Last Name</label>
+                                        <input type="text" class="input" placeholder="Doe">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="label">Email</label>
+                                    <input type="email" class="input" placeholder="john@example.com">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="label">Subject</label>
+                                    <input type="text" class="input" placeholder="Review request or feedback">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="label">Message</label>
+                                    <textarea class="textarea" placeholder="Tell us about the gadget you'd like us to review or any feedback you have..."></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-full">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div>
+                        <h2 class="mb-6" style="font-size: 1.5rem; font-weight: 600;">Get in touch</h2>
+                        
+                        <div class="mb-8">
+                            <h3 class="mb-2" style="font-weight: 600;">Email</h3>
+                            <p style="color: var(--muted-foreground);">
+                                <a href="mailto:info@3dgadgetbd.com" style="color: var(--primary); text-decoration: none;">info@3dgadgetbd.com</a>
+                            </p>
+                        </div>
+
+                        <div class="mb-8">
+                            <h3 class="mb-2" style="font-weight: 600;">Social Media</h3>
+                            <div style="color: var(--muted-foreground);">
+                                <p class="mb-2">YouTube: <a href="#" style="color: var(--primary); text-decoration: none;">@3DGadgetBD</a></p>
+                                <p class="mb-2">Twitter: <a href="#" style="color: var(--primary); text-decoration: none;">@3dgadgetbd</a></p>
+                                <p>Instagram: <a href="#" style="color: var(--primary); text-decoration: none;">@3dgadgetbd</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info">
+                            <h3>Review Requests</h3>
+                            <p>
+                                Interested in having your product reviewed? Send us details about your gadget, including specifications, availability, and any unique features you'd like us to highlight in our 3D exploration.
+                            </p>
+                        </div>
+
+                        <div class="contact-info">
+                            <h3>Technical Support</h3>
+                            <p>
+                                Having trouble viewing our 3D models? Make sure you're using a modern browser with WebGL support. For the best experience, we recommend Chrome, Firefox, or Safari.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Category filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-buttons .btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('btn-primary');
+                        btn.classList.add('btn-outline');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.remove('btn-outline');
+                    this.classList.add('btn-primary');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
